@@ -463,6 +463,9 @@ class DiTTrainer:
                 shuffle=args.data.dataloader.shuffle,
                 collate_fn=DiTDataCollator(),
                 save_steps=args.train.checkpoint.save_steps,
+                hf_save_steps=args.train.checkpoint.hf_save_steps,
+                save_hf_weights=args.train.checkpoint.save_hf_weights,
+                save_epochs=args.train.checkpoint.save_epochs,
             )
         else:
             self.base.train_dataloader = None
@@ -556,8 +559,6 @@ class DiTTrainer:
         return loss, loss_dict
 
     def train_step(self, data_iterator: Any) -> Dict[str, float]:
-        self.base.state.global_step += 1
-
         # SP broadcast of micro_batches
         with use_parallel_state(self.base.model.parallel_state):
             if get_parallel_state().sp_enabled:
@@ -575,6 +576,8 @@ class DiTTrainer:
                 micro_batches = obj_list[0]
             else:
                 micro_batches = next(data_iterator)
+
+        self.base.state.global_step += 1
 
         self.base._reset_async_activation_offload_if_enabled(self.base.model)
         self.on_step_begin(micro_batches=micro_batches)

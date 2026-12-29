@@ -17,7 +17,9 @@ uv run --frozen python -m scripts.ci.accelerator --backend cuda --suite unit --c
 `--backend xpu` schedules workers on Intel GPU, with each worker's lease passed
 through `ZE_AFFINITY_MASK`. It reads `suites/xpu.json`, which lists the unit
 selections that do not need kernels missing on Intel GPU; it has no e2e
-selections yet.
+selections yet. CPU cases hide every Intel GPU with an out-of-range mask and
+point `UR_ADAPTERS_FORCE_LOAD` at a missing path, because the Level Zero driver
+crashes when the mask leaves it no device.
 
 `--backend musa --suite unit` reads `suites/musa.json`. On a Moore Threads host,
 set `MUSA_VISIBLE_DEVICES` to the allocated devices before starting the runner.

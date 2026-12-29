@@ -14,6 +14,8 @@ VeOmni is a versatile framework for both single- and multi-modal pre-training an
 :caption: Get Started
 
 get_started/installation/install.md
+get_started/installation/install_ascend_x86.md
+get_started/installation/install_ascend_arm.md
 ```
 
 ```{toctree}
@@ -51,9 +53,11 @@ hardware_support/musa.md
 examples/qwen3.md
 examples/qwen3_5.md
 examples/qwen4_exp_frozen_ple.md
+examples/qwen4_moe_sft.md
 examples/qwen3_moe.md
 examples/qwen3_vl.md
 examples/qwen_image_edit.md
+examples/qwen_image21.md
 examples/qwen3_omni_moe.md
 examples/qwen3_omni_offline_av.md
 examples/minimax_h3.md
